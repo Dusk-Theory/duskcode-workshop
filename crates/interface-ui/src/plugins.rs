@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// The Workshop's own page, for browsing it in the user's browser.
-const WORKSHOP: &str = "https://drobov1tya.github.io/duskcode-workshop/";
+const WORKSHOP: &str = "https://dusk-theory.github.io/duskcode-workshop/";
 /// How many items a shelf shows before "Show all".
 const SHELF: usize = 6;
 /// How many installed plugins show before "Show all".

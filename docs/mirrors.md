@@ -235,7 +235,7 @@ left out.
 ## Adding a list as a source
 
 A list is used once it is served over https. The Workshop's Pages site can carry it at
-`https://drobov1tya.github.io/duskcode-workshop/mirrors/<name>/index.json`, by copying
+`https://dusk-theory.github.io/duskcode-workshop/mirrors/<name>/index.json`, by copying
 `dist/mirrors/<name>/index.json` into `site/mirrors/<name>/` and pushing `site/`. Any https
 host works if it serves the file without redirects, at a public address, with no query
 string or credentials in the address.
@@ -251,7 +251,7 @@ source's name is `a-z 0-9 -`, at most 32 characters:
   workshop:
     sources:
       - name: document-design-dev-skills
-        url: https://drobov1tya.github.io/duskcode-workshop/mirrors/document-design-dev-skills/index.json
+        url: https://dusk-theory.github.io/duskcode-workshop/mirrors/document-design-dev-skills/index.json
   ```
 
 - **From a chat:** the agent calls `add_workshop_source { name, url }`, with no `key`.

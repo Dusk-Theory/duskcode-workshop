@@ -66,7 +66,7 @@ checks its SHA-256 and unpacks it (`.tar.gz` only); only the official list, unde
 ```yaml
 server:
   release:
-    repository: DroBov1Tya/PentaCore    # owner/name on github.com
+    repository: Dusk-Theory/PentaCore    # owner/name on github.com
     tag: v0.8.0                         # one exact tag, never latest
     assets:                             # one archive per target triple
       aarch64-apple-darwin:

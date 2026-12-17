@@ -80,7 +80,7 @@ import pictures
 import pinned
 import repo
 
-REPO = os.environ.get("WORKSHOP_REPO", "DroBov1Tya/duskcode-workshop")
+REPO = os.environ.get("WORKSHOP_REPO", "Dusk-Theory/duskcode-workshop")
 KEYCHAIN_SERVICE = "duskcode-plugins-signing"
 KEYCHAIN_ACCOUNT = "ed25519"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
