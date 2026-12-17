@@ -3,7 +3,7 @@ version: 1.1.0
 description: "A memory for agents: goals, steps, attempts, findings and lessons in one encrypted SQLite file, so the next session picks up where the last one stopped. duskcode's own server, one program from its GitHub release run on this computer; no account needed."
 server:
   release:
-    repository: DroBov1Tya/PentaCore
+    repository: Dusk-Theory/PentaCore
     tag: v0.8.0
     assets:
       aarch64-apple-darwin:
@@ -32,6 +32,6 @@ server:
         binary: pentacore-0.8.0-x86_64-pc-windows-msvc/pentacore.exe
         size: 14236623
   auth: none
-  docs: https://github.com/DroBov1Tya/PentaCore
+  docs: https://github.com/Dusk-Theory/PentaCore
   run_by: vendor
   reaches: its own encrypted database in ~/.pentacore; the first search downloads an embedding model

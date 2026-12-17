@@ -42,8 +42,9 @@ MAX_TAGS = 8
 # Who the `official` badge is for: the owner of the official Workshop. Anybody else's work
 # is `verified` there, and a list of another repository never earns either by saying so.
 # duskcode shows both as Verified; the author line says whose work it is.
-# "Duskcode" is the canonical name; "duskcode" stays for items written before it.
-OWNERS = ("Duskcode", "duskcode", "DroBov1Tya")
+# "Duskcode" is the canonical name; "Dusk-Theory" is the organization the repository lives in;
+# "duskcode" and "DroBov1Tya" stay for items written before them.
+OWNERS = ("Duskcode", "duskcode", "Dusk-Theory", "DroBov1Tya")
 # Licenses that let the text be copied here with attribution.
 LICENSES = ("MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "MPL-2.0",
             "CC-BY-4.0", "CC0-1.0", "Unlicense")

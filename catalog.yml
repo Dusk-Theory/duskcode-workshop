@@ -22,7 +22,7 @@ plugins:
   compact:
     author: fuad00
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/compact
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/compact
     category: interface
     categories: [productivity, coding]
     tags: [interface, workbench, desktop, git, terminal]
@@ -31,7 +31,7 @@ plugins:
   crabby:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/crabby
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/crabby
     category: interface
     categories: [productivity, coding]
     tags: [interface, desktop, threads, projects]
@@ -41,7 +41,7 @@ plugins:
   excode:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/excode
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/excode
     category: interface
     categories: [productivity, coding]
     tags: [interface, desktop, threads, projects]
@@ -52,7 +52,7 @@ plugins:
   ios-simulator:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/ios-simulator
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/ios-simulator
     category: devices
     categories: [devices, testing]
     tags: [ios, simulator, xcode, panel]
@@ -61,7 +61,7 @@ plugins:
   nanogpt:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/nanogpt
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/nanogpt
     category: providers
     categories: [coding]
     tags: [nanogpt, models, provider, balance]
@@ -70,7 +70,7 @@ plugins:
   openai:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/openai
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/openai
     category: providers
     categories: [coding]
     tags: [openai, chatgpt, models, provider]
@@ -79,7 +79,7 @@ plugins:
   opentelemetry:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/opentelemetry
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/opentelemetry
     category: cloud
     categories: [devops, data]
     tags: [telemetry, metrics, otlp]
@@ -88,14 +88,14 @@ plugins:
   pentacore-memory:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/pentacore-memory
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/pentacore-memory
     category: work
     categories: [productivity, research]
     tags: [pentacore, memory, agents, window]
   project-graph:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/project-graph
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/project-graph
     category: coding
     categories: [coding, productivity]
     tags: [graph, files, functions, window]
@@ -104,7 +104,7 @@ plugins:
   sandbox:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/sandbox
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/sandbox
     category: safety
     categories: [security, coding]
     tags: [sandbox, seatbelt, landlock, commands, approvals]
@@ -113,7 +113,7 @@ plugins:
   telegram:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/telegram
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/telegram
     category: automation
     categories: [communication]
     tags: [telegram, bot, remote]
@@ -122,7 +122,7 @@ plugins:
   vphone:
     author: duskcode
     license: MIT
-    source: https://github.com/DroBov1Tya/duskcode-workshop/tree/main/plugins/vphone
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/vphone
     category: devices
     categories: [devices, testing]
     tags: [ios, virtual-device, panel]
@@ -169,7 +169,7 @@ connectors:
   pentacore:
     author: duskcode
     license: MIT
-    source: "https://github.com/DroBov1Tya/PentaCore"
+    source: "https://github.com/Dusk-Theory/PentaCore"
     category: work
     categories: [productivity, research]
     tags: [memory, notes, tasks, handoff]

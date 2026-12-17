@@ -1,14 +1,14 @@
 # Duskcode Workshop
 
-The Workshop of [Dusk Code](https://github.com/DroBov1Tya/dusk_code), the open-source
+The Workshop of [Dusk Code](https://github.com/Dusk-Theory/duskcode), the open-source
 coding agent in Rust: plugins, skills, skill packs and agents, each with its own cover,
-their signed packages and the [Workshop page](https://drobov1tya.github.io/duskcode-workshop/).
+their signed packages and the [Workshop page](https://dusk-theory.github.io/duskcode-workshop/).
 In the app they are under Plugins, Workshop, one click to install.
 
-[Dusk Code](https://github.com/DroBov1Tya/dusk_code) ·
-[Site](https://drobov1tya.github.io/dusk_code/) ·
-[Workshop](https://drobov1tya.github.io/duskcode-workshop/) ·
-[Writing a plugin](https://github.com/DroBov1Tya/dusk_code/blob/main/docs/plugins.md) ·
+[Dusk Code](https://github.com/Dusk-Theory/duskcode) ·
+[Site](https://dusk-theory.github.io/duskcode/) ·
+[Workshop](https://dusk-theory.github.io/duskcode-workshop/) ·
+[Writing a plugin](https://github.com/Dusk-Theory/duskcode/blob/main/docs/plugins.md) ·
 [Publishing here](docs/publishing.md)
 
 (The repository was `duskcode-plugins` until 2026-11-18. GitHub redirects the old repository
@@ -88,7 +88,7 @@ servers, a panel). A pack of agents is listed as `kind: agent`, never as a pack.
 
 [pentacore](connectors/pentacore) is duskcode's own connector: a memory for agents
 (goals, steps, findings and lessons in one encrypted SQLite file), one program from its
-[pinned GitHub release](https://github.com/DroBov1Tya/PentaCore/releases/tag/v0.8.0),
+[pinned GitHub release](https://github.com/Dusk-Theory/PentaCore/releases/tag/v0.8.0),
 each archive named by its SHA-256 (macOS on Apple silicon, Linux x86_64 and arm64). It is
 listed as `kind: release-connector`, which only the official list may bring. The
 [pentacore-memory](plugins/pentacore-memory) plugin brings the skill that tells the agent to
@@ -175,7 +175,7 @@ A tier is about the list an item came from; the author line says who wrote an it
 ## How an item gets to a user
 
 1. A plugin lives in `plugins/<name>/` (see
-   [Writing a plugin](https://github.com/DroBov1Tya/dusk_code/blob/main/docs/plugins.md)).
+   [Writing a plugin](https://github.com/Dusk-Theory/duskcode/blob/main/docs/plugins.md)).
    A pack lives in `packs/<pack>/`. Both need a cover and an entry in `catalog.yml`.
 2. A tag `<name>-v<version>` builds a plugin for each system in its `platforms`, or a
    pack with `scripts/package-packs.sh`, attests where each package was built and uploads

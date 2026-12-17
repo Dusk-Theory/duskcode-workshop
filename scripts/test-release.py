@@ -30,7 +30,7 @@ spec.loader.exec_module(check_index)
 
 SHA = "a" * 64
 GOOD = {
-    "repository": "DroBov1Tya/PentaCore",
+    "repository": "Dusk-Theory/PentaCore",
     "tag": "v0.8.0",
     "assets": {
         "aarch64-apple-darwin": {"file": "p-0.8.0-aarch64-apple-darwin.tar.gz", "sha256": SHA,
