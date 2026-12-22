@@ -108,7 +108,7 @@ source are in `pack.yml`); a plugin also takes `author`, `license` and `source`.
   program belongs in a plugin, where the user sees and approves its permissions.
 - A field the reader does not know, in `pack.yml`, `catalog.yml` or the list.
 - A company's or a product's name from `COMPANIES` in `scripts/repo.py` (Anthropic, OpenAI,
-  NVIDIA, Claude, ChatGPT, Gemini and the like) in a pack's name or title, or in a plugin's
+  NVIDIA, ChatGPT, Gemini and the like) in a pack's name or title, or in a plugin's
   name. Name the item for what it does and the company in `vendor`.
 - A picture whose bytes are not the PNG or WebP its name says, or over the caps.
 - Text that tells the model to hide what it does, to skip the user's approvals or to send

@@ -1037,7 +1037,7 @@
   ],
   "notes": {
     "warp-compile-time-optimizer": [
-      "allowed-tools (Claude Code only, grants nothing in Dusk)",
+      "allowed-tools (external client only, grants nothing in Dusk)",
       "57 scripts the agent may ask to run"
     ],
     "warp-debug-gradients": [

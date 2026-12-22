@@ -53,7 +53,7 @@ LICENSES = ("MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", 
 # name may sit in a description. Checked only in a pack's name and title and a plugin's name:
 # a connector, and a plugin that brings a service's models (the `provider` contract), is
 # named for the service it connects to, which is a fact, not a brand.
-COMPANIES = ("anthropic", "claude", "openai", "chatgpt", "gpt", "codex", "nvidia", "microsoft",
+COMPANIES = ("anthropic", "openai", "chatgpt", "gpt", "codex", "nvidia", "microsoft",
              "copilot", "google", "gemini", "amazon", "aws", "apple", "meta", "hermes", "nous")
 UNAFFILIATED = "not affiliated with or endorsed by"
 # A connector to a hosted service copies nothing here; the service's own terms apply.

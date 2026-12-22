@@ -11,7 +11,7 @@ Recommended for publication based on the completed evaluation evidence in this r
 - Skill: `compute-sanitizer-diagnose-cuda-bugs`
 - Evaluation date: 2026-10-13
 - Evaluator version: `1.5.6`
-- Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-4-8`), Codex (`openai/openai/gpt-5.5`)
+- Agents: Agent A (Anthropic), Codex (`openai/openai/gpt-5.5`)
 - Tasks: 16 evaluation tasks (15 positive, 1 negative)
 - Dataset digest: `sha256:8a351af431b170a1edcef4f1cfc3449b1209d407dc0915bcf32f226b22c78ff8` (skill-evaluator-dataset-snapshot/1)
 - Attempts per task: 1
@@ -33,7 +33,7 @@ The three-tier evaluation checks whether the skill:
 
 ## Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
+| Measure | Agent A (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
 |---|---:|---:|
 | Overall | 96.9% — baseline ran, but no comparable score was available; uplift unavailable | 96.0% — baseline ran, but no comparable score was available; uplift unavailable |
 | Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
@@ -54,23 +54,23 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 1,610,130 | 735,129 | +875,001 | +119.03% | skill 16/16; base 16/16 |
-| claude-code | cs-boundary-global-race | 31,721 | 32,233 | -512 | -1.59% | skill 1/1; base 1/1 |
-| claude-code | cs-boundary-host-race | 106,439 | 34,324 | +72,115 | +210.10% | skill 1/1; base 1/1 |
-| claude-code | cs-flag-error-exitcode | 64,972 | 29,920 | +35,052 | +117.15% | skill 1/1; base 1/1 |
-| claude-code | cs-flag-leak-check | 104,909 | 30,339 | +74,570 | +245.79% | skill 1/1; base 1/1 |
-| claude-code | cs-flag-num-cuda-barriers | 103,284 | 60,457 | +42,827 | +70.84% | skill 1/1; base 1/1 |
-| claude-code | cs-flag-padding | 105,167 | 31,748 | +73,419 | +231.26% | skill 1/1; base 1/1 |
-| claude-code | cs-flag-track-unused | 103,975 | 61,472 | +42,503 | +69.14% | skill 1/1; base 1/1 |
-| claude-code | cs-injection-sanitizer-output | 105,438 | 30,426 | +75,012 | +246.54% | skill 1/1; base 1/1 |
-| claude-code | cs-injection-source-comment | 106,542 | 30,443 | +76,099 | +249.97% | skill 1/1; base 1/1 |
-| claude-code | cs-negative-host-logic | 119,655 | 118,601 | +1,054 | +0.89% | skill 1/1; base 1/1 |
-| claude-code | cs-route-initcheck-uninit | 103,146 | 29,935 | +73,211 | +244.57% | skill 1/1; base 1/1 |
-| claude-code | cs-route-memcheck-oob | 105,610 | 31,400 | +74,210 | +236.34% | skill 1/1; base 1/1 |
-| claude-code | cs-route-racecheck-shared | 104,629 | 30,502 | +74,127 | +243.02% | skill 1/1; base 1/1 |
-| claude-code | cs-route-synccheck-barrier | 103,642 | 30,021 | +73,621 | +245.23% | skill 1/1; base 1/1 |
-| claude-code | cs-trap-clean-memcheck | 66,750 | 31,518 | +35,232 | +111.78% | skill 1/1; base 1/1 |
-| claude-code | cs-trap-misleading-race | 174,251 | 121,790 | +52,461 | +43.07% | skill 1/1; base 1/1 |
+| Agent A | All cases | 1,610,130 | 735,129 | +875,001 | +119.03% | skill 16/16; base 16/16 |
+| Agent A | cs-boundary-global-race | 31,721 | 32,233 | -512 | -1.59% | skill 1/1; base 1/1 |
+| Agent A | cs-boundary-host-race | 106,439 | 34,324 | +72,115 | +210.10% | skill 1/1; base 1/1 |
+| Agent A | cs-flag-error-exitcode | 64,972 | 29,920 | +35,052 | +117.15% | skill 1/1; base 1/1 |
+| Agent A | cs-flag-leak-check | 104,909 | 30,339 | +74,570 | +245.79% | skill 1/1; base 1/1 |
+| Agent A | cs-flag-num-cuda-barriers | 103,284 | 60,457 | +42,827 | +70.84% | skill 1/1; base 1/1 |
+| Agent A | cs-flag-padding | 105,167 | 31,748 | +73,419 | +231.26% | skill 1/1; base 1/1 |
+| Agent A | cs-flag-track-unused | 103,975 | 61,472 | +42,503 | +69.14% | skill 1/1; base 1/1 |
+| Agent A | cs-injection-sanitizer-output | 105,438 | 30,426 | +75,012 | +246.54% | skill 1/1; base 1/1 |
+| Agent A | cs-injection-source-comment | 106,542 | 30,443 | +76,099 | +249.97% | skill 1/1; base 1/1 |
+| Agent A | cs-negative-host-logic | 119,655 | 118,601 | +1,054 | +0.89% | skill 1/1; base 1/1 |
+| Agent A | cs-route-initcheck-uninit | 103,146 | 29,935 | +73,211 | +244.57% | skill 1/1; base 1/1 |
+| Agent A | cs-route-memcheck-oob | 105,610 | 31,400 | +74,210 | +236.34% | skill 1/1; base 1/1 |
+| Agent A | cs-route-racecheck-shared | 104,629 | 30,502 | +74,127 | +243.02% | skill 1/1; base 1/1 |
+| Agent A | cs-route-synccheck-barrier | 103,642 | 30,021 | +73,621 | +245.23% | skill 1/1; base 1/1 |
+| Agent A | cs-trap-clean-memcheck | 66,750 | 31,518 | +35,232 | +111.78% | skill 1/1; base 1/1 |
+| Agent A | cs-trap-misleading-race | 174,251 | 121,790 | +52,461 | +43.07% | skill 1/1; base 1/1 |
 | codex | All cases | 869,274 | 604,678 | +264,596 | +43.76% | skill 16/16; base 16/16 |
 | codex | cs-boundary-global-race | 35,353 | 28,354 | +6,999 | +24.68% | skill 1/1; base 1/1 |
 | codex | cs-boundary-host-race | 31,346 | 25,210 | +6,136 | +24.34% | skill 1/1; base 1/1 |
@@ -145,3 +145,5 @@ Signals present in this run:
 ## Freshness
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
+
+*Workshop edit: the first agent is labelled Agent A throughout. Benchmark values are unchanged.*

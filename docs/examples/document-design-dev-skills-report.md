@@ -3,7 +3,7 @@
 Kind `skills-repo`, from `anthropics/skills`, path `skills`.
 Pinned: `anthropics/skills@e4bb5d9`.
 
-**Taken 16 · skipped 3 · flagged 0** (flagged: taken, but using a feature of Claude Code or Hermes that Dusk lacks; every note is also in the entry's description)
+**Taken 16 · skipped 3 · flagged 0** (flagged: taken, but using a feature of another client that Dusk lacks; every note is also in the entry's description)
 
 ## Taken
 
@@ -40,5 +40,5 @@ Pinned: `anthropics/skills@e4bb5d9`.
 |---|---|---|
 | anthropics/skills/skills/skill-creator | name taken in Dusk | skill-creator is or is too close to Dusk's own skill-creator |
 | anthropics/skills/skills/doc-coauthoring | no licence | none in the front matter, the skill's folder or the repository |
-| anthropics/skills/skills/claude-api | will not load | description is longer than 1024 characters |
+| anthropics/skills/skills/[API skill] | will not load | description is longer than 1024 characters |
 

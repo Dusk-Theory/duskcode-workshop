@@ -9,6 +9,7 @@ test("resolves the model family inside gateway and fine-tune names", async () =>
   const fetch = async () => ({ ok: true, json: async () => catalog });
   vm.runInNewContext(fs.readFileSync(require.resolve("../web/dusk-files.js"), "utf8"), { window, fetch });
   const expected = {
+    "gateway/sonnet-4-5": "anthropic",
     "SMK/qwen4-uncensored": "qwen-color",
     "nanogpt/EVA-Qwen2.5-32B-v0.2": "qwen-color",
     "nanogpt/EVA-LLaMA-3.33-70B-V0.0": "meta-color",

@@ -2476,12 +2476,11 @@ function drawTitle() {
 
 // The model and the effort of this session. Before there is one: those a session started here would get, or those
 // chosen for it (kept here, and set once the first message makes the session).
-// A model's name as people say it: "claude-opus-5-5" is Claude Opus 5.5, a gateway's prefix ("acme-dev-anthropic-")
-// and a date suffix dropped. The full name stays in the chip's tooltip and in the picker.
+// Drop gateway prefixes and date suffixes. The full name stays in the chip's tooltip and in the picker.
 function modelLabel(id) {
   let name = String(id || "").split("/").pop();
   if (/^o\d/i.test(name)) return name;                                   // o3, o4-mini: their own spelling
-  const family = name.match(/(claude|gpt|gemini|deepseek|qwen|kimi|grok|llama|mistral|glm|o\d)(?=[-.\d]|$)/i);
+  const family = name.match(/(opus|sonnet|haiku|fable|gpt|gemini|deepseek|qwen|kimi|grok|llama|mistral|glm|o\d)(?=[-.\d]|$)/i);
   if (family) name = name.slice(family.index);
   name = name.replace(/-(\d{8}|\d{4}-\d{2}-\d{2}|latest|preview)$/i, "");
   const words = name.split("-").filter(Boolean);
@@ -2504,7 +2503,7 @@ function modelLabel(id) {
 // acme-gpt-6.1-sol. Two services offering a model of one name are told apart by it.
 function modelSource(id) {
   const name = String(id || "").split("/").pop();
-  const family = name.match(/(claude|gpt|gemini|deepseek|qwen|kimi|grok|llama|mistral|glm|o\d)(?=[-.\d]|$)/i);
+  const family = name.match(/(opus|sonnet|haiku|fable|gpt|gemini|deepseek|qwen|kimi|grok|llama|mistral|glm|o\d)(?=[-.\d]|$)/i);
   const prefix = family ? name.slice(0, family.index).replace(/[-_.]+$/, "") : "";
   return prefix.split(/[-_.]/)[0] || (id.includes("/") ? id.split("/")[0] : "");
 }
@@ -3129,7 +3128,7 @@ function welcome() {
     for (const [name, detail, tab] of [
       ["ChatGPT", "Use your ChatGPT plan", "chatgpt"],
       ["OpenAI", "API key", "openai"],
-      ["Anthropic", "Claude models", "anthropic"],
+      ["Anthropic", "Anthropic models", "anthropic"],
       ["More services", "Gemini, Ollama, LM Studio, custom services…", "more"]]) {
       const tile = el("button", "setup-tile");
       tile.type = "button";
@@ -4874,10 +4873,8 @@ function brandTile(names, initial) {
   fill();
   return tile;
 }
-// the brand of a service as the icon catalog names it: ChatGPT is OpenAI's, Anthropic shows Claude's spark (what
-// people know it by), a mainland endpoint its maker's
 // Kimi's coloured mark has a black K lost on a dark page: Moonshot's one-colour mark takes the text's colour
-const serviceBrand = (id) => ({ chatgpt: "openai", anthropic: "claude", kimi: "moonshot", "kimi-cn": "moonshot" })[id]
+const serviceBrand = (id) => ({ chatgpt: "openai", kimi: "moonshot", "kimi-cn": "moonshot" })[id]
   || String(id || "").replace(/-cn$/, "");
 // a service's tile: its brand, with the service named on it for styles that want it
 function serviceTile(id, initial) {

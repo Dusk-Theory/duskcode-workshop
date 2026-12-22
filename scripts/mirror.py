@@ -10,7 +10,7 @@ key, and duskcode shows what it offers as Unverified. See docs/mirrors.md.
     scripts/mirror.py --list                 the mirrors of mirrors.yml
     scripts/mirror.py --pin [PACK ...]       the pins of the official list's pinned packs
       --limit N        the first N items: skill folders (skills-repo), plugins
-                       (claude-marketplace) or index entries (hermes-index), after --match
+                       (plugin-marketplace) or index entries (hermes-index), after --match
       --offset N       skip the first N items first, to take a long catalogue in slices
       --match PATTERN  only items whose name or identifier matches this regular expression
                        (case is ignored)
@@ -26,7 +26,7 @@ key, and duskcode shows what it offers as Unverified. See docs/mirrors.md.
 
 Kinds of mirror:
   skills-repo         a GitHub repository of SKILL.md folders (the Agent Skills standard)
-  claude-marketplace  a repository with .claude-plugin/marketplace.json; only the skills/
+  plugin-marketplace  a repository with .<vendor>-plugin/marketplace.json; only the skills/
                       folders of its plugins are taken, never their MCP servers, hooks,
                       commands or agents
   hermes-index        Hermes Agent's skills index: pointers without commits, each resolved
@@ -36,7 +36,7 @@ For each skill the converter pins a commit, lists the files, keeps those duskcod
 (text in UTF-8 without NUL, 1 byte to 4 MiB, plain paths of at most 300 bytes, at most 200)
 and leaves binaries out; scripts are kept. It reads SKILL.md's front matter as duskcode's
 skill graph does (projects/core/src/catalog/graph.rs) and skips, with a reason, a skill that
-would not load or whose licence is not on the allow-list. Claude Code features duskcode does
+would not load or whose licence is not on the allow-list. External features duskcode does
 not have are named in the entry's description. Fetched trees and files are cached under
 .cache/mirror/; GitHub's API is reached through `gh api` when it is logged in, otherwise over
 https (60 requests an hour without GITHUB_TOKEN).
@@ -92,7 +92,7 @@ NAME = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 # (store/guard.rs `shadow`), so it is skipped here rather than listed dead.
 # Words no listing of the Workshop carries beside the companies of repo.py: assistants'
 # and agents' names. A skill whose name has one is listed under a neutral name, or skipped.
-EXTRA_COMPANIES = ("anthropics", "claude", "chatgpt", "gpt", "gemini", "copilot", "codex", "hermes")
+EXTRA_COMPANIES = ("anthropics", "chatgpt", "gpt", "gemini", "copilot", "codex", "hermes")
 RESERVED = ("computer-use", "skill-creator", "skill-evolve", "token-thrift", "duskcode")
 # Folders the skill graph never reads as nodes (graph.rs SKIPPED).
 GRAPH_SKIPS = ("node_modules", "target", "venv", "__pycache__", "dist", "build")
@@ -109,21 +109,21 @@ BINARY = {"png", "jpg", "jpeg", "gif", "webp", "ico", "bmp", "tif", "tiff", "psd
           "npy", "npz", "pkl", "pt", "onnx", "safetensors", "parquet", "glb", "fbx", "blend", "icns"}
 SCRIPTS = {"py", "sh", "bash", "zsh", "fish", "js", "mjs", "cjs", "ts", "mts", "rb", "pl", "php", "ps1",
            "bat", "cmd", "lua", "r", "go", "rs", "swift", "kt", "java", "cs"}
-# Front matter that only Claude Code reads, and what to tell the user about each.
-CLAUDE_FIELDS = {
-    "allowed-tools": "allowed-tools (Claude Code only, grants nothing in Dusk)",
-    "disallowed-tools": "disallowed-tools (Claude Code only)",
-    "hooks": "hooks (Claude Code only, not installed)",
-    "disable-model-invocation": "meant to run only as a /command in Claude Code",
-    "model": "picks a Claude model (ignored)",
-    "shell": "shell (Claude Code only)",
+# Front matter that other clients read, and what to tell the user about each.
+CLIENT_FIELDS = {
+    "allowed-tools": "allowed-tools (external client only, grants nothing in Dusk)",
+    "disallowed-tools": "disallowed-tools (external client only)",
+    "hooks": "hooks (external client only, not installed)",
+    "disable-model-invocation": "meant to run only as a /command in the source client",
+    "model": "picks a model (ignored)",
+    "shell": "shell (external client only)",
 }
 HERMES_FIELDS = {
     "required_environment_variables": "expects environment variables (Hermes asks for them, Dusk does not)",
 }
 INJECTION = re.compile(r"!`[^`\n]+`")
 ARGUMENTS = re.compile(r"\$ARGUMENTS\b|\$\{?ARGUMENTS")
-CLAUDE_PATHS = re.compile(r"\$\{CLAUDE_(?:SKILL_DIR|PLUGIN_ROOT|PROJECT_DIR)\}")
+CLIENT_PATHS = re.compile(r"\$\{[A-Z][A-Z0-9_]*_(?:SKILL_DIR|PLUGIN_ROOT|PROJECT_DIR)\}")
 LICENSE_FILE = re.compile(r"^(?:LICEN[CS]E|COPYING)(?:[._-][A-Za-z0-9._-]*)?$", re.I)
 ALIASES = {
     "apache-2.0": "Apache-2.0", "apache 2.0": "Apache-2.0", "apache2": "Apache-2.0", "apache-2": "Apache-2.0",
@@ -154,8 +154,8 @@ CATEGORY_WORDS = {
 SINGULAR = {"submodules": "submodule", "links": "link", "files with paths Dusk refuses": "file with a path Dusk refuses",
             "empty files": "empty file", "files over 4 MiB": "file over 4 MiB", "binary files": "binary file"}
 # The notes that name a feature of another agent that Dusk lacks: what "flagged" counts.
-FEATURES = tuple(CLAUDE_FIELDS.values()) + tuple(HERMES_FIELDS.values()) + (
-    "context: fork", "uses $ARGUMENTS", "uses !`command`", "names ${CLAUDE_")
+FEATURES = tuple(CLIENT_FIELDS.values()) + tuple(HERMES_FIELDS.values()) + (
+    "context: fork", "uses $ARGUMENTS", "uses !`command`", "names client-specific folders")
 
 
 class Refused(Exception):
@@ -219,7 +219,7 @@ class GitHub:
         and licence as GitHub detects it."""
         if name not in self.repos:
             try:
-                meta = self.api(f"repos/{name}")
+                meta = self.api(f"repositories/{name}" if isinstance(name, int) else f"repos/{name}")
             except Refused as error:
                 self.repos[name] = error
             else:
@@ -673,17 +673,17 @@ def convert(gh, c, fallback):
         raise Skip("too many files", f"{len(files)} text files, at most {MAX_FILES}")
 
     notes = []
-    for key, note in {**CLAUDE_FIELDS, **HERMES_FIELDS}.items():
+    for key, note in {**CLIENT_FIELDS, **HERMES_FIELDS}.items():
         if key in front:
             notes.append(note)
     if front.get("context") == "fork":
-        notes.append("context: fork (Claude Code runs it in a sub-agent; Dusk does not)")
+        notes.append("context: fork (the source client runs it in a sub-agent; Dusk does not)")
     if ARGUMENTS.search(body):
         notes.append("uses $ARGUMENTS, which Dusk does not fill in")
     if INJECTION.search(body):
         notes.append("uses !`command` injection, which Dusk does not run")
-    if CLAUDE_PATHS.search(body):
-        notes.append("names ${CLAUDE_...} folders, which Dusk does not fill in")
+    if CLIENT_PATHS.search(body):
+        notes.append("names client-specific folders, which Dusk does not fill in")
     nested = sorted(rel for rel in keep if rel != "SKILL.md" and rel.endswith("/SKILL.md"))
     if nested:
         notes.append(f"holds {len(nested)} more SKILL.md, read as skills of their own")
@@ -789,14 +789,15 @@ def github_repo(url):
     return found.group(1) if found else None
 
 
-def claude_marketplace(gh, cfg, args, out):
-    """The skills/ folders of each plugin of a Claude Code marketplace: a plugin in this
+def plugin_marketplace(gh, cfg, args, out):
+    """The skills/ folders of each plugin of a plugin marketplace: a plugin in this
     repository, or in another GitHub repository at the commit the marketplace pins."""
     repo, commit, date = gh.commit(cfg["repo"], cfg.get("ref"))
     tree = gh.tree(repo, commit)
-    path = ".claude-plugin/marketplace.json"
-    if path not in tree:
-        raise SystemExit(f"{repo}@{commit[:7]} has no {path}")
+    manifests = [p for p in tree if re.fullmatch(r"\.[\w-]+-plugin/marketplace\.json", p)]
+    if len(manifests) != 1:
+        raise SystemExit(f"{repo}@{commit[:7]} must have exactly one plugin marketplace manifest")
+    path = manifests[0]
     market = json.loads(gh.raw(repo, commit, path, tree[path]["sha"]))
     owner = (market.get("owner") or {}).get("name")
     plugins = [p for p in market.get("plugins", []) if isinstance(p, dict) and matches(args.match, p.get("name"))]
@@ -992,7 +993,7 @@ def hermes_candidate(gh, item, ident):
                      tags=item.get("tags") or [], meta=meta)
 
 
-KINDS = {"skills-repo": skills_repo, "claude-marketplace": claude_marketplace, "hermes-index": hermes_index}
+KINDS = {"skills-repo": skills_repo, "plugin-marketplace": plugin_marketplace, "hermes-index": hermes_index}
 
 
 # The list ----------------------------------------------------------------------------
@@ -1086,7 +1087,7 @@ def report(name, cfg, run, args):
         lines.append(f"Pinned: {len(pins)} repositories.")
     flagged = [t for t in run.taken if flagged_notes(t[2])]
     lines += ["", f"**Taken {len(run.taken)} · skipped {len(run.skipped)} · flagged {len(flagged)}** "
-                  "(flagged: taken, but using a feature of Claude Code or Hermes that Dusk lacks; every note is also in the entry's description)", ""]
+                  "(flagged: taken, but using a feature of another client that Dusk lacks; every note is also in the entry's description)", ""]
     if run.taken:
         lines += ["## Taken", "", "| Skill | Upstream | Files | Licence | Author | Notes |", "|---|---|---|---|---|---|"]
         for entry, candidate, notes in sorted(run.taken, key=lambda t: t[0]["name"]):
@@ -1118,8 +1119,9 @@ def load_config():
             raise SystemExit(f"mirrors.yml: {m['name']}: kind is one of {', '.join(KINDS)}")
         if m["kind"] == "hermes-index" and not str(m.get("url", "")).startswith("https://"):
             raise SystemExit(f"mirrors.yml: {m['name']}: a hermes-index mirror names its index's https url")
-        if m["kind"] != "hermes-index" and not re.match(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$", str(m.get("repo", ""))):
-            raise SystemExit(f"mirrors.yml: {m['name']}: repo is owner/name on GitHub")
+        if m["kind"] != "hermes-index" and not isinstance(m.get("repo"), int) \
+                and not re.match(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$", str(m.get("repo", ""))):
+            raise SystemExit(f"mirrors.yml: {m['name']}: repo is owner/name or a numeric GitHub repository ID")
         if company_word(m["name"]):
             raise SystemExit(f"mirrors.yml: {m['name']}: a mirror's name says what it holds, not whose it is")
         if set(m.get("categories") or []) - set(workshop.CATEGORIES):

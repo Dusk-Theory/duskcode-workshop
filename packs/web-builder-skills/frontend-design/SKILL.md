@@ -5,7 +5,7 @@ source: "Anthropic"
 author: "Anthropic"
 license: Apache-2.0
 upstream: https://github.com/anthropics/skills/tree/main/skills/frontend-design
-changes: "dusk_code added the source, author, upstream and changes fields to this front matter"
+changes: "dusk_code added the source, author, upstream and changes fields to this front matter and edited the accent color example"
 ---
 
 # Frontend Design
@@ -40,7 +40,7 @@ Consider written content carefully. Often a design brief may not contain real co
 ## Process: plan, review against the brief, build, critique
 
 For calibration, AI-generated design right now clusters around some traits:
-1. a warm cream background (near #F4F1EA) with a high-contrast serif display and a terracotta or warm-clay accent (often near #D97757 — Anthropic's own Claude-interaction accent, so on a user's brief it reads as a tell);
+1. a warm cream background (near #F4F1EA) with a high-contrast serif display and a terracotta or warm-clay accent (often near #D97757 — Anthropic's own brand accent, so on a user's brief it reads as a tell);
 2. a near-black background with a single bright acid-green or vermilion accent;
 3. a broadsheet-style layout with hairline rules, zero border-radius, and dense newspaper-like columns;
 4. the SaaS-card kit: content chopped into identical rounded cards, one border-radius on everything regardless of hierarchy, the same soft grey shadow (rgba(0,0,0,.1)) under each, and gradient washes as decoration;

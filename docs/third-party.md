@@ -25,8 +25,7 @@ repositories on 2026-11-18. This is a working note, not legal advice.
 ## Names
 
 No id, title or cover carries a company's or a product's name. The two packs from
-Anthropic and OpenAI were titled "Skills for Claude" and "Skills for GPT" until
-2026-11-19; their titles are now "Web Builder Skills" and "Developer Workflow Skills",
+Anthropic and OpenAI were retitled on 2026-11-19. Their titles are now "Web Builder Skills" and "Developer Workflow Skills",
 which say what the packs hold. Their ids did not change. Anthropic's trademark guidelines
 allow its marks only as it specifically permits, and OpenAI's brand page could not be read
 (it answered 403); a title is not the place to rely on either.
@@ -76,7 +75,7 @@ owner's decision; each skill's notes in `pins.json` say what was left out.
   - `frontend-design`, `mcp-builder` and `webapp-testing` are already in
     web-builder-skills.
   - `skill-creator` is the name of a duskcode built-in skill.
-  - `claude-api`'s description is over 1024 characters, so it would not load.
+  - The API skill's description is over 1024 characters, so it would not load.
   - `doc-coauthoring` has no licence file.
   - `academy-guide` points users to the vendor's own courses, and `brand-guidelines`
     applies the vendor's brand; neither is useful as a neutral pack.

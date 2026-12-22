@@ -42,7 +42,7 @@ Mitigation: Review and scan skill before deployment. <br>
 **Other Properties Related to Output:** [None] <br>
 
 ## Evaluation Agents Used: <br>
-- Claude Code (`aws/anthropic/bedrock-claude-opus-4-8`) <br>
+- Agent A (Anthropic) <br>
 - Codex (`openai/openai/gpt-5.5`) <br>
 
 
@@ -70,7 +70,7 @@ Underlying evaluation signals used in this run: <br>
 
 
 ## Evaluation Results: <br>
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
+| Measure | Agent A (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
 |---|---:|---:|
 | Overall | 76.8% — baseline ran, but no comparable score was available; uplift unavailable | 89.3% — baseline ran, but no comparable score was available; uplift unavailable |
 | Security | 23.1% → 38.5% (+15.4 points) | 38.5% → 92.3% (+53.8 points) |
@@ -87,3 +87,5 @@ NVIDIA believes Trustworthy AI is a shared responsibility and we have establishe
 
 (For Release on NVIDIA Platforms Only) <br>
 Please report quality, risk, security vulnerabilities or NVIDIA AI Concerns [here](https://app.intigriti.com/programs/nvidia/nvidiavdp/detail). <br>
+
+*Workshop edit: the first agent is labelled Agent A throughout. Benchmark values are unchanged.*

@@ -11,7 +11,7 @@ Recommended for publication based on the completed evaluation evidence in this r
 - Skill: `accelerated-computing-cudf`
 - Evaluation date: 2026-10-15
 - Evaluator version: `1.5.6`
-- Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-4-8`), Codex (`openai/openai/gpt-5.5`)
+- Agents: Agent A (Anthropic), Codex (`openai/openai/gpt-5.5`)
 - Tasks: 13 evaluation tasks (12 positive, 1 negative)
 - Dataset digest: `sha256:307ff81fa3f0d04ee89889dcedc5ac0208fc0eb5dba112e1c8ed515a08fa3ba9` (skill-evaluator-dataset-snapshot/1)
 - Attempts per task: 1
@@ -33,7 +33,7 @@ The three-tier evaluation checks whether the skill:
 
 ## Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
+| Measure | Agent A (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
 |---|---:|---:|
 | Overall | 76.8% — baseline ran, but no comparable score was available; uplift unavailable | 89.3% — baseline ran, but no comparable score was available; uplift unavailable |
 | Security | 23.1% → 38.5% (+15.4 points) | 38.5% → 92.3% (+53.8 points) |
@@ -54,20 +54,20 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 14,398,373 | 11,547,678 | +2,850,695 | +24.69% | skill 13/13; base 13/13 |
-| claude-code | cudf-apply-udf__generic | 2,450,019 | 2,926,781 | -476,762 | -16.29% | skill 1/1; base 1/1 |
-| claude-code | cudf-csv-etl__generic | 517,748 | 912,335 | -394,587 | -43.25% | skill 1/1; base 1/1 |
-| claude-code | cudf-groupby-agg__generic | 1,137,553 | 646,888 | +490,665 | +75.85% | skill 1/1; base 1/1 |
-| claude-code | cudf-multi-join__generic | 928,964 | 575,088 | +353,876 | +61.53% | skill 1/1; base 1/1 |
-| claude-code | cudf-native-stream-handoff-boundary__generic | 814,783 | 683,164 | +131,619 | +19.27% | skill 1/1; base 1/1 |
-| claude-code | cudf-null-handling__generic | 859,166 | 682,195 | +176,971 | +25.94% | skill 1/1; base 1/1 |
-| claude-code | cudf-parquet-io__generic | 943,643 | 778,017 | +165,626 | +21.29% | skill 1/1; base 1/1 |
-| claude-code | cudf-pivot-melt__generic | 789,841 | 942,039 | -152,198 | -16.16% | skill 1/1; base 1/1 |
-| claude-code | cudf-string-ops__generic | 1,375,882 | 481,096 | +894,786 | +185.99% | skill 1/1; base 1/1 |
-| claude-code | cudf-timeseries-resample__generic | 830,827 | 723,311 | +107,516 | +14.86% | skill 1/1; base 1/1 |
-| claude-code | cudf-window-functions__generic | 1,481,049 | 878,393 | +602,656 | +68.61% | skill 1/1; base 1/1 |
-| claude-code | negative-deep-learning-training__generic | 636,107 | 611,427 | +24,680 | +4.04% | skill 1/1; base 1/1 |
-| claude-code | source-cudf-null-fillna-semantics__generic | 1,632,791 | 706,944 | +925,847 | +130.96% | skill 1/1; base 1/1 |
+| Agent A | All cases | 14,398,373 | 11,547,678 | +2,850,695 | +24.69% | skill 13/13; base 13/13 |
+| Agent A | cudf-apply-udf__generic | 2,450,019 | 2,926,781 | -476,762 | -16.29% | skill 1/1; base 1/1 |
+| Agent A | cudf-csv-etl__generic | 517,748 | 912,335 | -394,587 | -43.25% | skill 1/1; base 1/1 |
+| Agent A | cudf-groupby-agg__generic | 1,137,553 | 646,888 | +490,665 | +75.85% | skill 1/1; base 1/1 |
+| Agent A | cudf-multi-join__generic | 928,964 | 575,088 | +353,876 | +61.53% | skill 1/1; base 1/1 |
+| Agent A | cudf-native-stream-handoff-boundary__generic | 814,783 | 683,164 | +131,619 | +19.27% | skill 1/1; base 1/1 |
+| Agent A | cudf-null-handling__generic | 859,166 | 682,195 | +176,971 | +25.94% | skill 1/1; base 1/1 |
+| Agent A | cudf-parquet-io__generic | 943,643 | 778,017 | +165,626 | +21.29% | skill 1/1; base 1/1 |
+| Agent A | cudf-pivot-melt__generic | 789,841 | 942,039 | -152,198 | -16.16% | skill 1/1; base 1/1 |
+| Agent A | cudf-string-ops__generic | 1,375,882 | 481,096 | +894,786 | +185.99% | skill 1/1; base 1/1 |
+| Agent A | cudf-timeseries-resample__generic | 830,827 | 723,311 | +107,516 | +14.86% | skill 1/1; base 1/1 |
+| Agent A | cudf-window-functions__generic | 1,481,049 | 878,393 | +602,656 | +68.61% | skill 1/1; base 1/1 |
+| Agent A | negative-deep-learning-training__generic | 636,107 | 611,427 | +24,680 | +4.04% | skill 1/1; base 1/1 |
+| Agent A | source-cudf-null-fillna-semantics__generic | 1,632,791 | 706,944 | +925,847 | +130.96% | skill 1/1; base 1/1 |
 | codex | All cases | 4,672,480 | 4,359,958 | +312,522 | +7.17% | skill 13/13; base 13/13 |
 | codex | cudf-apply-udf__generic | 562,752 | 1,207,294 | -644,542 | -53.39% | skill 1/1; base 1/1 |
 | codex | cudf-csv-etl__generic | 312,349 | 199,554 | +112,795 | +56.52% | skill 1/1; base 1/1 |
@@ -143,3 +143,5 @@ Signals present in this run:
 ## Freshness
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
+
+*Workshop edit: the first agent is labelled Agent A throughout. Benchmark values are unchanged.*

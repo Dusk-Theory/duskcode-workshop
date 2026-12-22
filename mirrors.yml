@@ -3,8 +3,8 @@
 #
 #   name        a-z, 0-9 and -; the list's folder. It says what the list holds, never whose
 #               it is: the author is named only in each entry's author, licence and source.
-#   kind        skills-repo | claude-marketplace | hermes-index
-#   repo        owner/name on GitHub (skills-repo, claude-marketplace)
+#   kind        skills-repo | plugin-marketplace | hermes-index
+#   repo        owner/name or numeric repository ID on GitHub (skills-repo, plugin-marketplace)
 #   ref         optional: a branch, tag or commit; the default branch when left out
 #   path        optional (skills-repo): the folder to look for SKILL.md folders in
 #   url         the index's https address (hermes-index)
@@ -34,10 +34,10 @@ mirrors:
     match: '^official/'
     limit: 20
 
-  # A plugin directory (anthropics/claude-plugins-official): only its plugins' skills.
+  # A plugin directory: only its plugins' skills.
   - name: plugin-directory-skills
-    kind: claude-marketplace
-    repo: anthropics/claude-plugins-official
+    kind: plugin-marketplace
+    repo: 1100776768
     categories: [coding]
     manual: true
 

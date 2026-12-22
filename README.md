@@ -71,7 +71,7 @@ by their authors, and their names are used only to say who wrote the work.
 | Plugin | What it does | Systems |
 | --- | --- | --- |
 | [compact](plugins/compact) | Compact, a whole other desktop interface by fuad00 (Verified): chats, files, Git, a terminal and usage in one window | macOS |
-| [crabby](plugins/crabby) | Crabby, a desktop interface after the Claude desktop app: project groups, steps folded into a line, a panel of the thread's environment, connectors, outputs and changes | macOS |
+| [crabby](plugins/crabby) | Crabby, a desktop interface for Dusk Code: project groups, steps folded into a line, a panel of the thread's environment, connectors, outputs and changes | macOS |
 | [excode](plugins/excode) | ExCode, a desktop interface after OpenAI's Codex desktop app: a rail, projects and recents, one centred conversation, a card of the thread's changes, outputs and subagents | macOS |
 | [ios-simulator](plugins/ios-simulator) | Xcode's iOS Simulator in a panel, and a tool for the agent to use it | macOS |
 | [opentelemetry](plugins/opentelemetry) | Records which controls were pressed, turns, tool calls, errors and approvals, never what was written, and sends them in batches as plain JSON or OTLP/HTTP JSON to a URL you set | macOS |
@@ -170,7 +170,7 @@ A tier is about the list an item came from; the author line says who wrote an it
   skills, packs and agents pinned to a commit of their author's GitHub repository are
   taken from it, as text.
   `scripts/mirror.py` writes such lists from outside catalogues (a GitHub repository of
-  skills, a Claude Code marketplace, Hermes Agent's index); see [docs/mirrors.md](docs/mirrors.md).
+  skills, a plugin marketplace, Hermes Agent's index); see [docs/mirrors.md](docs/mirrors.md).
 
 ## How an item gets to a user
 

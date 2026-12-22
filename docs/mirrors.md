@@ -48,7 +48,7 @@ without a key", and `projects/core/src/plugins/store/guard.rs`.
 | Kind | Reads | Takes |
 |---|---|---|
 | `skills-repo` | a GitHub repository of `SKILL.md` folders (the [Agent Skills](https://agentskills.io/specification) standard), e.g. `anthropics/skills` | every outermost folder under `path` that holds a `SKILL.md` |
-| `claude-marketplace` | a repository with `.claude-plugin/marketplace.json` | only the `skills/` folders of its plugins, or the skill folders a plugin's entry lists. Never MCP servers, hooks, commands, agents or LSP servers. A plugin in another GitHub repository is read at the `sha` the marketplace pins (else its `ref`). `npm`, `archive`, `command` and non-GitHub sources are skipped |
+| `plugin-marketplace` | a repository with `.<vendor>-plugin/marketplace.json` | only the `skills/` folders of its plugins, or the skill folders a plugin's entry lists. Never MCP servers, hooks, commands, agents or LSP servers. A plugin in another GitHub repository is read at the `sha` the marketplace pins (else its `ref`). `npm`, `archive`, `command` and non-GitHub sources are skipped |
 | `hermes-index` | Hermes Agent's skills index (`skills-index.json`, about 45 MB and 104k entries) | each entry resolved to its GitHub folder and pinned to the commit its branch names now. ClawHub and LobeHub entries name no GitHub location, so they cannot be pinned and are skipped |
 
 ## Adding a mirror
@@ -59,7 +59,7 @@ Add an entry to `mirrors.yml`:
 mirrors:
   - name: someones-skills        # a-z, 0-9, -; the list's folder name
     kind: skills-repo
-    repo: someone/skills         # owner/name on GitHub
+    repo: someone/skills         # owner/name or numeric repository ID on GitHub
     path: skills                 # optional: where the SKILL.md folders are
     ref: main                    # optional: branch, tag or commit; default branch otherwise
     author: Someone              # optional: for skills whose front matter names no author
@@ -107,13 +107,13 @@ until the owner decides.
   folder's name and path, a plugin's name, or a Hermes entry's identifier, name, repository
   and hub.
 - `--offset N` and `--limit N` then pick a window: skill folders for `skills-repo`, plugins
-  for `claude-marketplace`, index entries for `hermes-index`. Nothing outside the window
+  for `plugin-marketplace`, index entries for `hermes-index`. Nothing outside the window
   is fetched. The Hermes index is read as a stream and never loaded whole.
 - Output goes to `dist/mirrors/<name>/index.json` and `report.md`, or to `--out DIR`.
   `dist/` is not committed.
 - `report.md` lists every skill taken (upstream, file count, licence, author, notes), every
   item skipped with its reason, and a count of the reasons. "Flagged" counts skills that
-  were taken but use a feature of Claude Code or Hermes that Dusk lacks. An example is
+  were taken but use a feature of another client that Dusk lacks. An example is
   [examples/document-design-dev-skills-report.md](examples/document-design-dev-skills-report.md),
   the `--dry-run` of `document-design-dev-skills`.
 
@@ -175,10 +175,10 @@ into the skill's folder as `LICENSE`.
   taken with `--offset`.
 
 **Flagged, but taken.** The note goes into the entry's description, after "Notes:":
-- `allowed-tools`, `disallowed-tools` or `hooks` in the front matter: Claude Code only;
+- `allowed-tools`, `disallowed-tools` or `hooks` in the front matter: external client only;
   they grant and install nothing in Dusk.
 - `context: fork`, `model`, `shell` or `disable-model-invocation`.
-- `$ARGUMENTS`, `` !`command` `` injection, or `${CLAUDE_SKILL_DIR}`-style folders in the
+- `$ARGUMENTS`, `` !`command` `` injection, or `${VENDOR_SKILL_DIR}`-style folders in the
   body: Dusk fills in and runs none of them.
 - Hermes' `required_environment_variables`.
 - Further `SKILL.md` files inside the skill. Dusk reads them as skills of their own.
@@ -219,7 +219,7 @@ left out.
 - **Names.** No listing, pack or mirror name or title carries a company's or an
   assistant's name; it says what the thing does. The company appears only in `author` or
   `vendor`, in `source` and the upstream repository, and in the licence text. The words
-  refused are repo.py's `COMPANIES` and mirror.py's `EXTRA_COMPANIES` (`claude`, `chatgpt`,
+  refused are repo.py's `COMPANIES` and mirror.py's `EXTRA_COMPANIES` (`chatgpt`,
   `gpt`, `gemini`, `copilot`, `codex`, `hermes`, `anthropics`).
   - Mirrors are named for their content: `document-design-dev-skills`,
     `skills-hub-index`, `plugin-directory-skills`, `curated-dev-skills`,
@@ -268,7 +268,7 @@ An agent asked to "connect the Hermes skills for X":
 3. Publishes `index.json` at an https address the user controls.
 4. Proposes that address with `add_workshop_source`.
 
-Nothing from Hermes or the Claude marketplace is published by default. Those mirrors are
+Nothing from Hermes or the plugin marketplace is published by default. Those mirrors are
 `manual` in `mirrors.yml`.
 
 ## Checking a list

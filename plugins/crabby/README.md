@@ -5,7 +5,7 @@ on the left in warm greys, one centred conversation whose finished steps fold in
 line that says what was done, a one-line message box, and a panel of the thread's
 environment: its folders and branch, the instructions and memory it reads, how full its
 context is, the MCP servers, the files it made and what it changed. Light and dark,
-after the system. The look follows Anthropic's Claude desktop app.
+after the system.
 
 1. Install crabby from Plugins, Workshop, and switch it on. It asks to open its own
    window, where it acts as you. It asks for nothing more: no terminal, no saving of

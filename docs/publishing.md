@@ -54,7 +54,7 @@ list signed before the taxonomy, is only a warning).
   "<Company> Skills" or "Skills for <product>".
 - The company is named where it is a fact the license asks for: in `vendor` / `author`,
   in `upstream` / `source`, in the license and notice files, and once in the description
-  ("written by X"). A product's name (Claude, GPT, CUDA) may appear in a description, where
+  ("written by X"). A product's name (GPT, CUDA) may appear in a description, where
   it says what the item works with; never in a title or a cover.
 - A connector is the exception for names: it is named for the service it connects to,
   and its description says it is that service's own server. Its cover still names what
