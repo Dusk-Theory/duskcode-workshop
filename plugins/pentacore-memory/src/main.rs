@@ -67,10 +67,8 @@ mod window {
     enum Ask {
         /// A request to the core, answered by its response.
         Request(Value),
-        /// The folder of the project the button was pressed in.
-        Start,
         /// What the memory holds, read by the connector's program at `binary`.
-        Stats { binary: String, project: String },
+        Stats { binary: String },
         /// Deletes the memory's database files.
         Clear,
     }
@@ -203,22 +201,20 @@ mod window {
                         document, id, ask, ..
                     } = *call;
                     let asker = Asker { document, id };
-                    let result = match ask {
+                    match ask {
                         // Answered when the core's line comes back.
                         Ask::Request(request) => {
                             wire.request(asker, &request);
-                            return;
                         }
-                        Ask::Start => json!({ "ok": { "project": project } }),
                         // Reading runs a program and copying the database takes a moment,
                         // so both go to a thread of their own and answer when done.
-                        Ask::Stats { binary, project } => {
+                        Ask::Stats { binary } => {
+                            let project = project.clone();
                             let workers = workers.clone();
                             std::thread::spawn(move || {
                                 let result = outcome(memory::stats(&binary, &project));
                                 let _ = workers.send_event(Happened::Done(asker, result));
                             });
-                            return;
                         }
                         Ask::Clear => {
                             let workers = workers.clone();
@@ -226,10 +222,9 @@ mod window {
                                 let result = outcome(memory::clear());
                                 let _ = workers.send_event(Happened::Done(asker, result));
                             });
-                            return;
                         }
-                    };
-                    answer(&asker, result)
+                    }
+                    return;
                 }
                 _ => return,
             };

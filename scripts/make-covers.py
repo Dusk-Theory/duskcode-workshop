@@ -29,6 +29,7 @@ COVERS = {
     "duskcode-security-agents": ("Security", "AGENT PACK / DUSKCODE", "#ff4d6d", "shield"),
     "ios-simulator": ("Device Simulator", "PLUGIN / DEVICES", "#38bdf8", "phone"),
     "vphone": ("Virtual Phone", "PLUGIN / DEVICES", "#e879f9", "phone2"),
+    "ai-mail": ("AI Mail", "PLUGIN / INBOX", "#6ddac0", "letter"),
     "telegram": ("Chat Bridge", "PLUGIN / CHAT", "#60a5fa", "bubbles"),
     "compact": ("Compact", "INTERFACE / DESKTOP", "#a78bfa", "panes"),
     # Packs copied here from their authors (packs/): named for what they do.
@@ -75,6 +76,13 @@ COVERS = {
 
 def shapes(kind, c):
     x0 = 700  # the art lives on the right half
+    if kind == "letter":
+        return (
+            f'<rect x="705" y="188" width="388" height="262" rx="33" fill="{c}"/>'
+            f'<path d="M701 222 899 354 1098 222" stroke="{BG}" stroke-width="18" stroke-linejoin="round" fill="none"/>'
+            f'<circle cx="1062" cy="191" r="68" fill="{BG}"/>'
+            f'<circle cx="1062" cy="191" r="46" fill="{INK}"/>'
+        )
     if kind == "stairs":
         return "".join(
             f'<rect x="{x0 + 40 + i * 90}" y="{470 - i * 80}" width="80" height="{160 + i * 80}" fill="{c}" opacity="{0.25 + i * 0.15}"/>'

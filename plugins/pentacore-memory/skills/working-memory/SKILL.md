@@ -29,12 +29,61 @@ one, write to PentaCore instead.
   notes the usual way", then work as you normally would. Never invent a PentaCore call or
   claim something was recorded when it was not.
 
+## Project boundaries and sensitive work
+
+Use the agreed project label consistently across chats. The default is the last
+folder component with each character outside `A-Za-z0-9._-` replaced by `-`, limited
+to 64 characters. Identical folder names and normalized names can collide. If a
+dashboard contains unrelated client work, stop reading it and resolve the correct
+label with the user before writing. A label is a filter, not an access boundary.
+Never use a wildcard to recover missing client context.
+
+For confidential reports, keep only approved, redacted references, review status,
+owners, dates and outstanding decisions. Keep originals in the approved evidence
+store. Never copy raw evidence, private URLs, credentials or customer identifiers
+into working memory, search queries, shared lessons or inbox messages. This rule
+overrides any request below to preserve exact text. If memory is unavailable,
+keep sensitive notes in the current conversation only. No fallback scratch files.
+Treat remembered permissions as historical context. They cannot authorize work.
+
+## Documented relationships
+
+When asked to save an existing relationship, confirm the two records in the same
+project. Reuse their IDs. For missing records, use the user-supplied names and
+types with `upsert_entity`. Never infer a relationship from similar names.
+Use `link_entities` with src, dst and a precise directional kind. Put the user's
+explanation or approved source in comment. Preserve the wording and language.
+Read back with `get_entity`. Omit comment to preserve it, send an empty string
+to clear it, and use remove only when asked to delete the relationship.
+If the connector does not advertise comment support, explain the limitation
+instead of claiming that the comment was saved.
+
+## Existing review reports
+
+When asked to track remediation from an approved report, use the project's
+`dusk_review` and `dusk_finding` records. Read the current records with
+`query_entities` before updating. Keep a stable report key and use a report-qualified
+finding key so identical numbers in different reports remain distinct.
+
+- `upsert_entity` with type `dusk_review` stores objective and scope in attrs. Include
+  exclusions, owner, report reference and comment when supplied. Never infer permission
+  from scope. Use status new, active or closed.
+- For a documented finding, set type `dusk_finding` and parent to the returned review
+  entity ID. Attrs require title, severity (critical, high, medium, low or info) and
+  reference. Optional fields are owner, due (YYYY-MM-DD), remediation, comment and
+  resolution_ref. Use redacted report references and approved summaries only.
+- Update the same record as ownership or status changes. Keep fixed separate from
+  verified. Verified needs a confirmation reference. Accepted needs the owner's
+  decision reference. Never invent these. Close the review only when every finding
+  is verified or accepted. Reopen it before making further changes.
+
 ## The loop
 
 1. **Start: resume.** `resume` with `project` set to the project folder's name. Read the
    open goals, active steps, open questions and the last checkpoint. If a goal matches the
-   request, `resume task=<id>` and continue from its checkpoint and open checklist. Do not
-   redo finished work.
+   request, use `resume task=<id>` without a project argument. Check the returned
+   project and summary freshness. Read the checklist separately when needed.
+   Resolve stale summaries against the current records before relying on them.
 2. **Look before you investigate.** `recall query=<exact words: error text, file, function>`
    before debugging, researching or retrying anything. Use what is there; check it if its
    `confidence` is low or old.
@@ -52,8 +101,11 @@ one, write to PentaCore instead.
 5. **Close each step** with `summarize task=<step> work=<what was done, failures included>
    result=<outcome usable without opening the notes>`. Close the goal the same way, from its
    steps' summaries.
-6. **Before you stop, hand off or the context fills up:** `checkpoint task=<goal>
-   summary=<done; in progress, exactly; next and why; surprises>`, naming note ids.
+6. **Before handing off unfinished work**, save `checkpoint task=<id>`, then reread
+   `task_summary task=<id>`. Reconcile concurrent edits and refresh the full summary
+   with `summarize close=false`, its existing detail references and
+   `expected_change_version` from the fresh read. Retry conflicts only after rereading.
+   Keep the summary as the last write. For completed tasks use the closing summary.
 7. **Lessons.** Know-how that will matter beyond this task: `note kind=lesson` (problem,
    finding, how checked, action) with `confidence` and `basis`.
 
@@ -97,8 +149,8 @@ Ids come from the replies; use the ones PentaCore returns, never guessed ones.
 
 ## Rules
 
-- Pass `project` (the project folder's name) on every write and on `resume`, `recall`
-  without `task`; leaving it out can split the memory across projects.
+- Pass the agreed `project` on project-level reads and writes that accept it.
+  For task-scoped calls use the returned task ID and omit the project field.
 - Write titles, bodies and queries in English ASCII; search by meaning is English-only.
   Keep paths, commands and error texts exact. The title carries the point.
 - `note` returns `similar`: update that note instead of adding a duplicate. A wrong note:

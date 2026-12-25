@@ -1,0 +1,7 @@
+{
+ "inbox":"Inbox", "archive":"Archive", "restore":"Restore", "unread":"Unread", "back":"Back", "mark":"Mark unread",
+ "search":"Search mail · Enter", "older":"Older", "newer":"Newer",
+ "empty":"Ask a chat or scheduled agent to send its result to AI Mail.",
+ "none":"No letters here.", "result":"Result", "decision":"Decision needed", "blocked":"Blocked",
+ "error":"Could not open mail. Check available disk space and reopen AI Mail."
+}

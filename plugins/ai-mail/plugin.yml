@@ -1,0 +1,25 @@
+name: ai-mail
+title: AI Mail
+version: 0.1.0
+duskcode_version: "0.82.0"
+description: "A local inbox for results, decisions and blockers from chats and scheduled agents. Search letters and archive finished work."
+platforms: [macos]
+clients: [gui]
+settings:
+  - key: language
+    title: Inbox language
+    kind: select
+    options: [English, Русский]
+    default: English
+mcp:
+  ai-mail:
+    command: ./bin/ai-mail
+    args: [mcp]
+ui:
+  command: [./bin/ai-mail, panel]
+  parts:
+    - id: inbox
+      title: AI Mail
+      icon: icons/mail.svg
+      place: rail
+      opens: right_panel
