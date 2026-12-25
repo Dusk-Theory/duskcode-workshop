@@ -2,8 +2,8 @@
 //! the connector's own program reads it, and clearing it.
 //!
 //! The database is encrypted with a key only PentaCore's program holds, so the counts are
-//! asked of that program over MCP, as an agent asks: `resume` for every project and for
-//! this one. It runs on a copy of the database in the temporary folder, so reading never
+//! asked of that program over MCP, as an agent asks: `resume` for the open project, or all
+//! projects when opened outside a project. It runs on a copy of the database in the temporary folder, so reading never
 //! waits on, or writes into, the memory the connector is using.
 
 use std::{
@@ -108,7 +108,7 @@ pub fn project_name(folder: &str) -> Option<String> {
     (!name.is_empty()).then_some(name)
 }
 
-/// The files, and what the memory holds for every project (`all`) and for the project
+/// The files and one dashboard: every project (`all`) or the project
 /// in `folder` (`project`), as `resume` gives them. Without a database, or without the
 /// program (`binary` empty), there is nothing to read; when reading fails the files are
 /// still given, with the error.
@@ -116,6 +116,10 @@ pub fn stats(binary: &str, folder: &str) -> Result<Value> {
     let home = home()?;
     let mut value = files(&home);
     let name = project_name(folder);
+    ensure!(
+        folder.is_empty() || name.is_some(),
+        "Cannot determine the current project"
+    );
     value["project_name"] = json!(name);
     let has_database = ["brain.db", "brain.sqlite"]
         .iter()
@@ -146,12 +150,40 @@ fn read(binary: &str, home: &Path, project: Option<&str>) -> Result<(Value, Valu
     let copy = Copy::new(home)?;
     let mut server = Server::start(binary, &copy.folder)?;
     server.initialize()?;
-    let all = server.call("resume", json!({ "project": "*" }))?;
-    let project = match project {
-        Some(project) => server.call("resume", json!({ "project": project }))?,
-        None => Value::Null,
-    };
-    Ok((all, project))
+    // Never fetch unrelated project titles or checkpoints into a project window.
+    let mut dashboard = server.call("resume", json!({ "project": project.unwrap_or("*") }))?;
+    if let Some(project) = project
+        && dashboard["entities"]
+            .as_array()
+            .is_some_and(|rows| rows.iter().any(|row| row["type"] == "dusk_review"))
+    {
+        for kind in ["dusk_review", "dusk_finding"] {
+            let page = server.call(
+                "query_entities",
+                json!({"type":kind,"project":project,"limit":100}),
+            )?;
+            dashboard[kind] = page;
+        }
+    }
+    if let Some(project) = project
+        && has_relationships(&mut server)?
+    {
+        dashboard["relationships"] =
+            server.call("list_entity_links", json!({"project":project,"limit":100}))?;
+    }
+    Ok(if project.is_some() {
+        (Value::Null, dashboard)
+    } else {
+        (dashboard, Value::Null)
+    })
+}
+
+// The released connector predates commented relationships.
+fn has_relationships(server: &mut Server) -> Result<bool> {
+    let list = server.ask("tools/list", json!({}))?;
+    Ok(list["tools"]
+        .as_array()
+        .is_some_and(|tools| tools.iter().any(|tool| tool["name"] == "list_entity_links")))
 }
 
 /// A copy of the database in a folder of the temporary folder, gone when dropped.
@@ -166,7 +198,8 @@ impl Copy {
             .map_or(0, |since| since.as_nanos());
         let folder =
             std::env::temp_dir().join(format!("pentacore-memory-{}-{nanos}", std::process::id()));
-        fs::create_dir_all(&folder)?;
+        use std::os::unix::fs::DirBuilderExt;
+        fs::DirBuilder::new().mode(0o700).create(&folder)?;
         let copy = Self { folder };
         // The log holds what was written since the last checkpoint; the shared memory is
         // made again from it.
@@ -407,12 +440,51 @@ mod tests {
             server.call("note", lesson).unwrap();
             let host = json!({ "type": "host", "key": "a.example.com", "project": "app" });
             server.call("upsert_entity", host).unwrap();
+            if has_relationships(&mut server).unwrap() {
+                let a = server
+                    .call(
+                        "upsert_entity",
+                        json!({"project":"app","type":"team","key":"QA"}),
+                    )
+                    .unwrap();
+                let b = server
+                    .call(
+                        "upsert_entity",
+                        json!({"project":"app","type":"team","key":"Support"}),
+                    )
+                    .unwrap();
+                server.call("link_entities",json!({"src":a["id"],"dst":b["id"],"kind":"advises","comment":"Проверка отчётов"})).unwrap();
+            }
+            let review=server.call("upsert_entity",json!({"type":"dusk_review","project":"app","key":"R1","attrs":{"objective":"Review fixes","scope":"Release 2"}})).unwrap();
+            server.call("upsert_entity",json!({"type":"dusk_finding","project":"app","key":"R1/F1","parent":review["id"],"attrs":{"title":"Pending update","severity":"high","reference":"Report 1","comment":"Owner notified"}})).unwrap();
+            server.call("upsert_entity",json!({"type":"dusk_review","project":"other","key":"Private","attrs":{"objective":"Different review","scope":"Other"}})).unwrap();
         }
         let read = stats(binary.to_str().unwrap(), "/Users/me/app").unwrap();
         assert_eq!(read["read_error"], Value::Null, "{read}");
         assert_eq!(read["project_name"], "app");
-        assert!(read["all"]["total_notes"].as_u64().unwrap() >= 2, "{read}");
-        assert_eq!(read["all"]["goals"].as_array().unwrap().len(), 1);
+        assert_eq!(read["all"], Value::Null);
+        assert!(!read.to_string().contains("A lesson"));
+        let global = stats(binary.to_str().unwrap(), "").unwrap();
+        assert_eq!(global["project"], Value::Null);
+        assert!(global["all"]["relationships"].is_null());
+        if !read["project"]["relationships"].is_null() {
+            let row = &read["project"]["relationships"]["links"][0];
+            assert_eq!(row["src_key"], "QA");
+            assert_eq!(row["dst_key"], "Support");
+            assert_eq!(row["comment"], "Проверка отчётов");
+        }
+        assert!(global["all"]["dusk_review"].is_null());
+        assert_eq!(read["project"]["dusk_review"]["total"], 1);
+        assert_eq!(
+            read["project"]["dusk_finding"]["entities"][0]["attrs"]["comment"],
+            "Owner notified"
+        );
+        assert!(!read.to_string().contains("Different review"));
+        assert!(
+            global["all"]["total_notes"].as_u64().unwrap() >= 2,
+            "{read}"
+        );
+        assert_eq!(global["all"]["goals"].as_array().unwrap().len(), 1);
         assert_eq!(read["project"]["entities"][0]["count"], 1);
         assert_eq!(read["models_bytes"], 7);
         assert!(read["written"].is_number());

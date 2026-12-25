@@ -19,6 +19,13 @@
 # work, `verified` for anybody else's; duskcode shows both as Verified), and stars are not
 # the item's.
 plugins:
+  ai-mail:
+    author: duskcode
+    license: MIT
+    source: https://github.com/Dusk-Theory/duskcode-workshop/tree/main/plugins/ai-mail
+    category: work
+    categories: [communication, productivity]
+    tags: [inbox, mail, agents, scheduled, reports]
   compact:
     author: fuad00
     license: MIT

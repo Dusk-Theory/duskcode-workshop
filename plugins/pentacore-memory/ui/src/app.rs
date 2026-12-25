@@ -1,5 +1,5 @@
 //! The window: whether Dusk Code has the PentaCore connector, what its memory holds for
-//! every project and for this one, where it lives and how large it is, Refresh, and
+//! the selected project, where it lives and how large it is, Refresh, and
 //! Clear database behind a confirmation of its own.
 
 use std::time::Duration;
@@ -18,8 +18,6 @@ const STOP_TIME: Duration = Duration::from_secs(6);
 
 #[derive(Clone, Copy)]
 struct App {
-    /// The folder the button was pressed in; empty outside a project.
-    folder: RwSignal<String>,
     connector: RwSignal<Option<Connector>>,
     stats: RwSignal<Option<Stats>>,
     /// What is being done now, such as "Reading the memory"; none when idle.
@@ -33,7 +31,6 @@ struct App {
 
 pub fn page() -> impl IntoView {
     let app = App {
-        folder: RwSignal::new(String::new()),
         connector: RwSignal::new(None),
         stats: RwSignal::new(None),
         busy: RwSignal::new(Some("Reading the memory")),
@@ -47,12 +44,6 @@ pub fn page() -> impl IntoView {
         }
     });
     spawn_local(async move {
-        let folder = host::ask(json!("start"))
-            .await
-            .ok()
-            .and_then(|start| start.get("project")?.as_str().map(str::to_owned))
-            .unwrap_or_default();
-        app.folder.set(folder);
         load(app).await;
     });
 
@@ -208,12 +199,77 @@ fn section_owned(title: String, resume: Resume) -> impl IntoView {
                 {tile("Open questions", model::listed(resume.open_questions.len()))}
             </div>
             {(!kinds.is_empty()).then(|| view! { <p class="sub">{format!("Entities: {kinds}")}</p> })}
+            {reviews(resume.dusk_review,resume.dusk_finding)}
+            {relationships(resume.relationships)}
             {checkpoint}
             {briefs("Open goals", resume.goals)}
             {briefs("Active steps", resume.active_steps)}
             {briefs("Open questions", resume.open_questions)}
         </section>
     }
+}
+
+fn relationships(page: model::Relationships) -> impl IntoView {
+    (!page.links.is_empty()).then(||view!{
+        <details class="review">
+            <summary><b>"Relationships"</b><span>{format!("{}{}",page.links.len(),if page.more{"+"}else{""})}</span></summary>
+            {page.links.into_iter().map(|edge|{
+                let names=format!("{} → {}",edge.src_key,edge.dst_key);
+                let label=format!("{} · {} → {}",edge.kind.replace('_'," "),edge.src_type,edge.dst_type);
+                view!{
+                    <div class="finding">
+                        <b>{names}</b>
+                        <div class="sub">{label}</div>
+                        {edge.comment.map(|text|view!{<p class="sub"><span class="text">{text}</span></p>})}
+                    </div>
+                }
+            }).collect_view()}
+            {page.more.then(||view!{<p class="sub">"Latest 100 shown. More records are available through list_entity_links."</p>})}
+        </details>
+    })
+}
+
+fn reviews(reviews: model::ReviewPage, findings: model::ReviewPage) -> impl IntoView {
+    let truncated =
+        reviews.total > reviews.entities.len() || findings.total > findings.entities.len();
+    (!reviews.entities.is_empty()).then(||view!{
+        <h4>{format!("Reviews · {}    Findings · {}",reviews.total,findings.total)}</h4>
+        {truncated.then(||view!{<p class="sub">"Showing the latest 100 of each type. Use query_entities for the full register."</p>})}
+        {reviews.entities.into_iter().map(|review|{
+            let rows=findings.entities.iter().filter(|f|f.parent==Some(review.id)).cloned().collect::<Vec<_>>();
+            let open=review.status!="closed";
+            let title=format!("{} · {}",review.key,review.field("objective"));
+            view!{
+                <details class="review" open=open>
+                    <summary><b>{title}</b><span>{review.status.clone()}</span></summary>
+                    {fields(&review,&[("scope","Scope"),("exclusions","Excluded"),("report","Report"),("owner","Owner"),("comment","Comment")])}
+                    {rows.into_iter().map(|item|{
+                        let title=format!("{} · {}",item.key,item.field("title"));
+                        let risk=item.field("severity");
+                        let urgent=matches!(risk.as_str(),"critical"|"high") && !matches!(item.status.as_str(),"verified"|"accepted");
+                        view!{
+                            <details class="finding">
+                                <summary><b>{title}</b><span class:urgent=urgent>{format!("{} · {}",risk,item.status.replace('_'," "))}</span></summary>
+                                {fields(&item,&[("reference","Source"),("owner","Owner"),("due","Due"),("remediation","Remediation"),("resolution_ref","Resolution"),("comment","Comment")])}
+                            </details>
+                        }
+                    }).collect_view()}
+                </details>
+            }
+        }).collect_view()}
+    })
+}
+
+fn fields(item: &model::ReportItem, labels: &[(&str, &str)]) -> impl IntoView + use<> {
+    labels
+        .iter()
+        .filter_map(|(key, label)| {
+            let text = item.field(key);
+            let label = label.to_string();
+            (!text.is_empty())
+                .then(|| view! {<p class="sub">{label}" · "<span class="text">{text}</span></p>})
+        })
+        .collect_view()
 }
 
 fn tile(label: &'static str, value: String) -> impl IntoView {
@@ -337,7 +393,7 @@ async fn load(app: App) {
         Connector::Absent => String::new(),
     };
     app.connector.set(Some(connector));
-    let asked = json!({ "stats": { "binary": binary, "project": app.folder.get_untracked() } });
+    let asked = json!({ "stats": { "binary": binary } });
     match host::ask(asked).await {
         Ok(value) => match serde_json::from_value::<Stats>(value) {
             Ok(stats) => app.stats.set(Some(stats)),

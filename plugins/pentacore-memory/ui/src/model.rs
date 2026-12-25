@@ -104,6 +104,9 @@ pub struct FileSize {
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]
 pub struct Resume {
+    pub relationships: Relationships,
+    pub dusk_review: ReviewPage,
+    pub dusk_finding: ReviewPage,
     pub total_notes: u64,
     pub entities: Vec<EntityCount>,
     pub goals: Vec<Brief>,
@@ -274,4 +277,43 @@ mod tests {
         assert_eq!(listed(3), "3");
         assert_eq!(listed(30), "30+");
     }
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default)]
+pub struct ReviewPage {
+    pub total: usize,
+    pub entities: Vec<ReportItem>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default)]
+pub struct ReportItem {
+    pub id: i64,
+    pub key: String,
+    pub parent: Option<i64>,
+    pub status: String,
+    pub attrs: serde_json::Value,
+}
+
+impl ReportItem {
+    pub fn field(&self, name: &str) -> String {
+        self.attrs[name].as_str().unwrap_or_default().to_owned()
+    }
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Relationships {
+    pub links: Vec<Relationship>,
+    pub more: bool,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct Relationship {
+    pub src_key: String,
+    pub src_type: String,
+    pub dst_key: String,
+    pub dst_type: String,
+    pub kind: String,
+    pub comment: Option<String>,
 }

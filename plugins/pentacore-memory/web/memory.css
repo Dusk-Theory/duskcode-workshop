@@ -68,3 +68,11 @@ button.danger.strong:hover:not(:disabled) { background: var(--bad); filter: brig
 .dialog p { margin: 0 0 10px; color: var(--fg2); overflow-wrap: anywhere; }
 .dialog .sub { color: var(--muted); font-size: 12px; }
 .dialog .acts { justify-content: flex-end; margin-top: 14px; }
+
+.review { margin: 10px 0; padding: 10px 12px; background: var(--surface); border-radius: 8px; border: 1px solid var(--line); }
+.review summary { cursor: pointer; overflow-wrap: anywhere; font-size: 13px; line-height: 1.6; }
+.review summary span { display: inline-block; margin-left: 10px; font-size: 12px; color: var(--muted); }
+.review summary .urgent { color: var(--bad); }
+.review .finding { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+.review summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.review .finding { overflow-wrap: anywhere; white-space: pre-line; }

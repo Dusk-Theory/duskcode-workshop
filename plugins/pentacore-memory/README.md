@@ -16,7 +16,7 @@ window says it is not installed and how to add it.
 
 ## What it shows
 
-- **Every project** and **this project** (PentaCore names a project after its folder):
+- **This project** when a folder is open, **Every project** only outside a project:
   notes, entities (and their types), open goals, active steps and open questions with their
   titles, and the last checkpoint. These are what PentaCore's `resume` gives; it lists at
   most 30 of each, shown as "30+". PentaCore has no count per kind of note.
@@ -24,6 +24,26 @@ window says it is not installed and how to add it.
   the embedding model's size, and when the database was last written.
 - The connector's state as Dusk Code runs it (Running, Off, Starting, Failed).
 - **Refresh** (⌘R) reads it all again.
+
+## Relationships
+
+With the Dusk branch of PentaCore, expand Relationships in the project overview
+to read the latest 100 recorded links, their direction and comments. The agent
+can edit them through `link_entities`. Refresh the window after changes. Older
+connectors without `list_entity_links` keep the previous overview.
+
+## Review records
+
+A project with recorded reviews shows their objectives, scope, exclusions and
+owners. Expand a finding to read its source, due date, remediation, resolution and
+comment. Refresh after an agent updates the records. The preview loads the most
+recent 100 reviews and 100 findings separately. Findings appear under their parent
+review when both are in the preview. The global overview omits these details.
+
+Writes use the existing PentaCore entity tools. The Dusk branch of PentaCore adds
+validation. Older versions can store the same fields without enforcing the rules.
+The project window follows the folder name. If you override the connector's
+project label, the window may show a different project.
 
 ## The working-memory skill
 
@@ -41,6 +61,8 @@ it happens, `summarize` to close a step, `checkpoint` before stopping, `recall` 
 investigating again. Files the user asks for and the repository's own documentation are
 still written as files. Without the PentaCore connector the agent says so once and keeps
 notes the usual way.
+
+Project labels are normalized folder names. Identically named folders can share a label. For confidential client work, use unique project folders and separate data directories where isolation is required. Clear database still covers every project.
 
 ## Clear database
 
@@ -67,7 +89,7 @@ how it stands and where its program is, and switches it off and on for Clear
 PentaCore's database is encrypted with a key only its program holds, so the program reads
 it: `src/memory.rs` copies `brain.db` and its log into the temporary folder, starts the
 connector's program on the copy (`PENTACORE_HOME`), and asks it over MCP as an agent
-would, `resume` for every project and for this one. The memory in use is never opened by
+would, requesting one dashboard with `resume`. The memory in use is never opened by
 this plugin.
 
 The page (`ui/`) is Rust, Leptos compiled to WebAssembly by `build.rs`; its look is
